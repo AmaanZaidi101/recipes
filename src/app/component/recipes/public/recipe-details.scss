@@ -1,0 +1,195 @@
+.detail-wrapper {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: beige;
+  position: relative; /* lets back button anchor better */
+}
+
+/* IMAGE SIDE */
+.image-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 5px solid orange;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .title-bar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: bisque;
+    color: orangered;
+    opacity: 95%;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+}
+
+/* DETAIL SIDE */
+.info-box {
+  background: #fff8ea;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 3px solid orange;
+  color: #a74700;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    color: orangered;
+  }
+}
+
+.rating {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: orangered;
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  span {
+    background: orange;
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+}
+
+.ingredients,
+.instructions {
+  padding: 0;
+
+  li {
+    line-height: 1.4;
+    padding-left: 0.3rem;
+  }
+}
+
+.ingredients {
+  list-style: none;
+
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: orangered;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-top: 0.4rem;
+  }
+}
+
+.instructions {
+  list-style-type: decimal;
+  padding-left: 1.2rem;
+  color: #b05b00;
+}
+
+/* Back Button*/
+.back-button {
+  background-color: beige;
+  color: orangered;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 2px solid orange;
+  font-weight: bold;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+
+  &:hover {
+    background-color: bisque;
+  }
+}
+
+/* ================== */
+/* RESPONSIVE BEHAVIOR */
+/* ================== */
+
+/* Tablet & below */
+@media (max-width: 1024px) {
+  .detail-wrapper {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 1.5rem;
+  }
+
+  .image-box {
+    max-height: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .detail-wrapper {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .image-box {
+    border-width: 3px;
+
+    .title-bar {
+      font-size: 1.1rem;
+      padding: 0.7rem;
+    }
+  }
+
+  .info-box {
+    padding: 1rem;
+    border-width: 2px;
+    gap: 1rem;
+  }
+
+  .quick-stats {
+    grid-template-columns: 1fr; /* stacked */
+  }
+
+  .chips span {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .instructions,
+  .ingredients li {
+    font-size: 0.9rem;
+  }
+
+  .back-button {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+}

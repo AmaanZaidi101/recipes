@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="content">
+    <div class="grid-container">
+        @for (recipe of recipes(); track $index) {
+            <div class="card">
+                <div class="image-container" (click)="redirectToDetails(recipe.id)">
+                    <h2 class="image-title">{{recipe.name}}</h2>
+                    <img src="{{recipe.image}}" alt="recipe-image"/>
+                    <h2 class="rating">{{recipe.rating}} / 5</h2>
+                    <div class="footer">
+                        <strong>{{recipe.mealType}}</strong>
+                        <strong>Cook time: {{recipe.cookTimeMinutes}} mins</strong>
+                        <strong>Prep time: {{recipe.prepTimeMinutes}} mins</strong>
+                        <strong>Serves: {{recipe.servings}}</strong>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+    <div class="pagination">
+        <button class="page-button arrow" type="button" (click)="prev()">Prev</button>
+        <button class="page-button" type="button">{{currentPage}}</button>
+        <button class="page-button arrow" type="button" (click)="next()">Next</button>
+    </div>
+</div>
+
